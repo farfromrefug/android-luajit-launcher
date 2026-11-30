@@ -828,10 +828,17 @@ class MainActivity : NativeActivity(), LuaInterface,
         // Nullable in this version of androidx.core.
         val controller = WindowCompat.getInsetsController(window, window.decorView) ?: return
         if (fullscreen) {
+            @Suppress("DEPRECATION")
+            window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
             controller.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             controller.hide(WindowInsetsCompat.Type.systemBars())
         } else {
+            // The activity's theme carries android:windowFullscreen, which keeps
+            // the status bar hidden however the insets controller is asked. The
+            // flag has to go as well, or the bars are "shown" and still covered.
+            @Suppress("DEPRECATION")
+            window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
             controller.show(WindowInsetsCompat.Type.systemBars())
         }
     }
