@@ -839,6 +839,10 @@ class MainActivity : NativeActivity(), LuaInterface,
             // flag has to go as well, or the bars are "shown" and still covered.
             @Suppress("DEPRECATION")
             window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+            // Dark icons: what is behind the bars is a page, and a page is
+            // white. Without this they are white on white and invisible.
+            controller.isAppearanceLightStatusBars = true
+            controller.isAppearanceLightNavigationBars = true
             controller.show(WindowInsetsCompat.Type.systemBars())
         }
     }
